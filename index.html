@@ -39,22 +39,56 @@
     footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}
     .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
     @media(max-width:760px){
-.nav{min-height:60px}
-.brand{font-size:1.08rem;white-space:nowrap}
-.navlinks{gap:0}
-.navlinks a:not(.button){display:none}
-.navlinks .button{
-font-size:.82rem;
-padding:9px 12px;
-max-width:145px;
-text-align:center;
-line-height:1.25
+
+.nav{
+min-height:60px;
+gap:8px;
+flex-wrap:nowrap;
 }
-.hero{padding:55px 0}
-.hero-grid{grid-template-columns:1fr;gap:28px}
-.features,.steps{grid-template-columns:1fr}
-section{padding:52px 0}
-.cta{padding:30px 20px}
+
+.brand{
+font-size:1rem;
+white-space:nowrap;
+flex-shrink:0;
+}
+
+.navlinks{
+gap:0;
+flex-shrink:0;
+}
+
+.navlinks a:not(.button){
+display:none;
+}
+
+.navlinks .button{
+font-size:11px;
+padding:8px 9px;
+white-space:nowrap;
+max-width:none;
+}
+
+.hero{
+padding:55px 0;
+}
+
+.hero-grid{
+grid-template-columns:1fr;
+gap:28px;
+}
+
+.features,.steps{
+grid-template-columns:1fr;
+}
+
+section{
+padding:52px 0;
+}
+
+.cta{
+padding:30px 20px;
+}
+
 } 
   </style>
 </head>
