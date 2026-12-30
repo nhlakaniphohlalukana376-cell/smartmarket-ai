@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartMarket AI helps small businesses plan, create and improve their marketing.">
+  <title>SmartMarket AI | Smarter Marketing. Stronger Businesses.</title>
+  <style>
+    :root{--navy:#14213d;--blue:#2563eb;--ink:#172033;--muted:#64748b;--paper:#f7f9fc;--line:#e5eaf2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6}
+    a{text-decoration:none;color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.25rem;font-weight:800;color:var(--navy)}.brand span{color:var(--blue)}
+    .navlinks{display:flex;align-items:center;gap:22px;color:#475569;font-size:.94rem}
+    .button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 18px;background:var(--blue);color:#fff;font-weight:700}
+    .secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+    .hero{background:radial-gradient(circle at 80% 15%,#dbeafe 0,transparent 32%),linear-gradient(135deg,#f8fbff,#eef4ff);padding:82px 0}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+    .eyebrow{display:inline-block;color:#1d4ed8;background:#dbeafe;border-radius:30px;padding:6px 12px;font-size:.82rem;font-weight:700}
+    h1{color:var(--navy);font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.08;letter-spacing:-2px;margin:18px 0}
+    .hero p{color:var(--muted);font-size:1.1rem;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .preview{background:#fff;border:1px solid #dce5f2;border-radius:18px;padding:22px;box-shadow:0 22px 60px rgba(30,64,175,.12)}
+    .preview-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;font-weight:700}
+    .pill{color:#15803d;background:#dcfce7;padding:4px 9px;border-radius:20px;font-size:.75rem}
+    .preview h3{margin:18px 0 5px;color:var(--navy)}.preview p{font-size:.9rem;margin:0 0 15px}
+    .mock-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+    .mock-line{height:8px;background:#dbe4f0;border-radius:8px;margin:9px 0}.mock-line.short{width:55%}
+    section{padding:70px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 34px}
+    .section-head h2{color:var(--navy);font-size:2rem;margin:0 0 10px}.section-head p{color:var(--muted);margin:0}
+    .features,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature,.step{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+    .icon{width:42px;height:42px;display:grid;place-items:center;background:#eff6ff;color:var(--blue);border-radius:12px;font-size:1.25rem}
+    .feature h3,.step h3{margin:14px 0 6px;color:var(--navy)}.feature p,.step p{margin:0;color:var(--muted);font-size:.94rem}
+    .how{background:var(--paper)}.number{color:var(--blue);font-weight:800;font-size:.85rem}
+    .cta{background:var(--navy);color:#fff;border-radius:18px;padding:42px;text-align:center}
+    .cta h2{margin:0 0 8px;font-size:2rem}.cta p{color:#cbd5e1;margin:0 0 22px}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}
+    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.navlinks a:not(.button){display:none}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:28px}.features,.steps{grid-template-columns:1fr}section{padding:52px 0}.cta{padding:30px 20px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">SmartMarket<span> AI</span></a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#how">How it works</a><a class="button" href="#start">Explore the platform</a></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap hero-grid">
+    <div><span class="eyebrow">AI-powered marketing for growing businesses</span>
+      <h1>Smarter Marketing.<br>Stronger Businesses.</h1>
+      <p>Plan campaigns, create promotional content and understand your marketing results — all from one simple workspace.</p>
+      <div class="actions"><a class="button" href="#start">Get started</a><a class="button secondary" href="#features">Discover features</a></div>
+    </div>
+    <div class="preview" aria-label="Illustration of the SmartMarket AI workspace">
+      <div class="preview-top"><span>Marketing workspace</span><span class="pill">AI toolkit</span></div>
+      <h3>What would you like to promote?</h3><p>Start with a product, service or business goal.</p>
+      <div class="mock-card"><strong>Campaign idea</strong><div class="mock-line"></div><div class="mock-line short"></div></div>
+      <div class="mock-card"><strong>Content planner</strong><div class="mock-line"></div><div class="mock-line short"></div></div>
+      <div class="mock-card"><strong>Campaign results</strong><div class="mock-line"></div><div class="mock-line short"></div></div>
+    </div>
+  </div></section>
+  <section id="features"><div class="wrap">
+    <div class="section-head"><h2>Everything you need to market with confidence</h2><p>Move from marketing ideas to organised campaigns with one simple workspace.</p></div>
+    <div class="features">
+      <article class="feature"><div class="icon">✦</div><h3>AI Marketing Assistant</h3><p>Get campaign ideas and practical guidance based on your business.</p></article>
+      <article class="feature"><div class="icon">✎</div><h3>Advertisement Creator</h3><p>Draft promotional messages, product descriptions and social captions.</p></article>
+      <article class="feature"><div class="icon">▧</div><h3>Poster Studio</h3><p>Prepare visual concepts for promotions, offers and announcements.</p></article>
+      <article class="feature"><div class="icon">▦</div><h3>Marketing Calendar</h3><p>Organise content ideas into a weekly or monthly publishing plan.</p></article>
+      <article class="feature"><div class="icon">◎</div><h3>Audience Insights</h3><p>Clarify who your customers are and which messages may reach them.</p></article>
+      <article class="feature"><div class="icon">↗</div><h3>Performance Tracking</h3><p>Measure campaign activity, enquiries and sales to improve future marketing.</p></article>
+    </div>
+  </div></section>
+  <section class="how" id="how"><div class="wrap">
+    <div class="section-head"><h2>From business idea to marketing plan</h2><p>A simple workflow designed for busy business owners.</p></div>
+    <div class="steps">
+      <article class="step"><span class="number">STEP 01</span><h3>Tell us about your business</h3><p>Add your services, products, location and the customers you want to reach.</p></article>
+      <article class="step"><span class="number">STEP 02</span><h3>Create your campaign</h3><p>Use AI to develop campaign ideas and prepare content for your review.</p></article>
+      <article class="step"><span class="number">STEP 03</span><h3>Publish and measure</h3><p>Share approved content and track results to improve your next campaign.</p></article>
+    </div>
+  </div></section>
+  <section id="start"><div class="wrap"><div class="cta">
+    <h2>Make your next marketing move smarter.</h2>
+    <p>SmartMarket AI is in development. We are starting with a real-business pilot before opening the platform to more businesses.</p>
+    <a class="button" href="mailto:hello@smartmarket.ai">Contact the project team</a>
+  </div></div></section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> SmartMarket AI</span><span>Smarter Marketing. Stronger Businesses.</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
