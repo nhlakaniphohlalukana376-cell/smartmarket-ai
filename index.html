@@ -38,6 +38,106 @@
     .cta h2{margin:0 0 8px;font-size:2rem}.cta p{color:#cbd5e1;margin:0 0 22px}
     footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}
     .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    /* SMARTMARKET AI WORKSPACE */
+
+.workspace{
+background:#f7f9fc;
+}
+
+.workspace-card{
+max-width:850px;
+margin:auto;
+background:white;
+padding:28px;
+border:1px solid var(--line);
+border-radius:18px;
+box-shadow:0 12px 35px rgba(20,33,61,.06);
+}
+
+.workspace-card h2{
+color:var(--navy);
+margin-top:0;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+}
+
+.form-group{
+display:flex;
+flex-direction:column;
+gap:7px;
+}
+
+.form-group.full{
+grid-column:1/-1;
+}
+
+.form-group label{
+font-weight:700;
+font-size:.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+padding:12px;
+border:1px solid var(--line);
+border-radius:9px;
+font:inherit;
+width:100%;
+}
+
+.form-group textarea{
+min-height:100px;
+resize:vertical;
+}
+
+.generate-btn{
+margin-top:20px;
+width:100%;
+cursor:pointer;
+font-size:1rem;
+}
+
+.ai-result{
+display:none;
+margin-top:25px;
+padding:22px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#f8fafc;
+}
+
+.ai-result h3{
+color:var(--navy);
+}
+
+.ai-output{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+line-height:1.7;
+}
+
+.status{
+font-size:.9rem;
+color:var(--muted);
+margin-top:12px;
+}
+
+@media(max-width:600px){
+.form-grid{
+grid-template-columns:1fr;
+}
+.form-group.full{
+grid-column:auto;
+}
+.workspace-card{
+padding:18px;
+}
+}
     @media(max-width:760px){
 
 .nav{
@@ -131,12 +231,184 @@ padding:30px 20px;
       <article class="step"><span class="number">STEP 03</span><h3>Publish and measure</h3><p>Share approved content and track results to improve your next campaign.</p></article>
     </div>
   </div></section>
-  <section id="start"><div class="wrap"><div class="cta">
-    <h2>Make your next marketing move smarter.</h2>
-    <p>SmartMarket AI is in development. We are starting with a real-business pilot before opening the platform to more businesses.</p>
-    <a class="button" href="mailto:hello@smartmarket.ai">Contact the project team</a>
+  <section id="start" class="workspace">
+<div class="wrap">
+
+<div class="section-head">
+<span class="eyebrow">SMARTMARKET AI WORKSPACE</span>
+<h2>Your marketing starts here</h2>
+<p>Tell us about your business. Let AI help you plan, create and improve your marketing.</p>
+</div>
+
+<div class="workspace-card">
+
+<h2>Business information</h2>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label for="businessName">Business name</label>
+<input id="businessName" placeholder="e.g. Bright Plumbing">
+</div>
+
+<div class="form-group">
+<label for="category">Business category</label>
+<select id="category">
+<option value="">Select category</option>
+<option>Construction</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>Retail</option>
+<option>Beauty and Salon</option>
+<option>Food and Restaurant</option>
+<option>Transport</option>
+<option>Technology</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="location">Business location</label>
+<input id="location" placeholder="e.g. Durban, South Africa">
+</div>
+
+<div class="form-group">
+<label for="audience">Target customers</label>
+<input id="audience" placeholder="e.g. Homeowners and landlords">
+</div>
+
+<div class="form-group full">
+<label for="services">Products or services</label>
+<textarea id="services" placeholder="Describe what your business sells or offers..."></textarea>
+</div>
+
+<div class="form-group full">
+<label for="tool">What would you like SmartMarket AI to do?</label>
+<select id="tool">
+<option value="marketing strategy">Create a marketing strategy</option>
+<option value="social media captions">Generate social media captions</option>
+<option value="advertisement">Create an advertisement</option>
+<option value="target audience research">Research my target audience</option>
+<option value="30-day marketing calendar">Create a 30-day marketing calendar</option>
+</select>
+</div>
+
+<div class="form-group full">
+<label for="goal">Your marketing goal</label>
+<textarea id="goal" placeholder="e.g. Get more customers, increase sales or promote a new service..."></textarea>
+</div>
+
+</div>
+
+<button class="button generate-btn" id="generateBtn" onclick="generateMarketing()">
+Generate with SmartMarket AI
+</button>
+
+<p class="status" id="status"></p>
+
+<div class="ai-result" id="aiResult">
+<h3>Your AI marketing result</h3>
+<div class="ai-output" id="aiOutput"></div>
+</div>
+
+</div>
+</div>
+</section>
   </div></div></section>
 </main>
 <footer><div class="wrap footer-row"><span>© <span id="year"></span> SmartMarket AI</span><span>Smarter Marketing. Stronger Businesses.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+async function generateMarketing(){
+
+const businessName = document.getElementById("businessName").value.trim();
+const category = document.getElementById("category").value;
+const location = document.getElementById("location").value.trim();
+const audience = document.getElementById("audience").value.trim();
+const services = document.getElementById("services").value.trim();
+const tool = document.getElementById("tool").value;
+const goal = document.getElementById("goal").value.trim();
+
+const status = document.getElementById("status");
+const result = document.getElementById("aiResult");
+const output = document.getElementById("aiOutput");
+const button = document.getElementById("generateBtn");
+
+if(!businessName || !category || !services){
+status.textContent = "Please enter your business name, category and services.";
+return;
+}
+
+const message = `
+Act as SmartMarket AI, a professional marketing strategist.
+
+BUSINESS PROFILE
+
+Business name: ${businessName}
+Business category: ${category}
+Location: ${location || "South Africa"}
+Target customers: ${audience || "Not specified"}
+Products and services: ${services}
+Marketing goal: ${goal || "Grow the business"}
+
+TASK:
+${tool}
+
+Create a practical, detailed and professional result.
+
+Consider the South African market, affordable marketing
+methods and realistic business opportunities.
+
+Organise your answer with clear headings and actionable steps.
+`;
+
+button.disabled = true;
+button.textContent = "SmartMarket AI is working...";
+status.textContent = "Connecting to the AI marketing engine...";
+result.style.display = "none";
+
+try{
+
+const response = await fetch(
+"https://smartmarket-ai-api.nhlakaniphohlalukana376.workers.dev/chat",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+message:message
+})
+}
+);
+
+const data = await response.json();
+
+if(!response.ok || !data.success){
+throw new Error(data.error || "AI request failed");
+}
+
+output.textContent = data.reply;
+result.style.display = "block";
+status.textContent = "Your marketing result is ready.";
+
+result.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}catch(error){
+
+status.textContent = "Unable to generate your result: " + error.message;
+
+}finally{
+
+button.disabled = false;
+button.textContent = "Generate with SmartMarket AI";
+
+}
+
+}
+</script>
 </body></html>
